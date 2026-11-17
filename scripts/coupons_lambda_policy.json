@@ -48,7 +48,7 @@
         "s3:PutObject"
       ],
       "Resource": [
-        "arn:aws:s3:::coupons.idealtrip.com/*"
+        "arn:aws:s3:::coupons/*"
       ]
     }
   ]
