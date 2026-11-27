@@ -50,6 +50,27 @@
       "Resource": [
         "arn:aws:s3:::coupons/*"
       ]
+    },
+    {
+      "Sid": "AllowKinesisForCouponsStream",
+      "Effect": "Allow",
+      "Action": [
+        "kinesis:PutRecord",
+        "kinesis:PutRecords"
+      ],
+      "Resource": [
+        "arn:aws:kinesis:*:*:stream/coupons"
+      ]
+    },
+    {
+      "Sid": "AllowSNSPublishForCouponsTopic",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": [
+        "arn:aws:sns:*:*:coupons"
+      ]
     }
   ]
 }

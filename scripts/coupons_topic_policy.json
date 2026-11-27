@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Id": "coupons-topic-policy",
+  "Statement": [
+    {
+      "Sid": "AllowLambdaPublish",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::000000000000:role/coupons_lambda_role"
+      },
+      "Action": "SNS:Publish",
+      "Resource": "arn:aws:sns:us-east-1:000000000000:coupons"
+    },
+    {
+      "Sid": "DenySubscribeWithProtocolOtherThanEmail",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "SNS:Subscribe",
+      "Resource": "arn:aws:sns:us-east-1:000000000000:coupons",
+      "Condition": {
+        "StringNotEquals": {
+          "sns:Protocol": "email"
+        }
+      }
+    }
+  ]
+}
